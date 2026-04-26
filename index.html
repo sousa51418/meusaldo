@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeuSaldo</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #eef4ff;
+      color: #1f2937;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 30px auto;
+    }
+
+    .login-container {
+      max-width: 430px;
+      margin: 60px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+      text-align: center;
+    }
+
+    .logo {
+      width: 140px;
+      height: auto;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      color: #0097b2;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #0097b2;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+    }
+
+    button {
+      background: #0097b2;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #0097b2;
+    }
+
+    .btn-secundario {
+      background: transparent;
+      color: #0097b2;
+      border: 1px solid #0097b2;
+    }
+
+    .btn-secundario:hover {
+      background: #dbeafe;
+    }
+
+    .btn-sair {
+      background: #dc2626;
+      width: auto;
+      padding: 10px 18px;
+    }
+
+    .btn-sair:hover {
+      background: #b91c1c;
+    }
+
+    .oculto {
+      display: none;
+    }
+
+    .erro {
+      color: #dc2626;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    .sucesso {
+      color: #15803d;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    .topo {
+      background: #0097b2;
+      color: white;
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .topo-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topo-logo img {
+      width: 45px;
+      height: auto;
+    }
+
+    .topo-logo h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: white;
+    }
+
+    .topo-logo p {
+      margin: 2px 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      box-shadow: 0 5px 16px rgba(0,0,0,0.08);
+    }
+
+    .resumo {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .resumo p {
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 20px;
+    }
+
+    .item {
+      border: 1px solid #dbeafe;
+      background: #f8fbff;
+      padding: 14px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .item strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .receita {
+      color: #15803d;
+      font-weight: bold;
+    }
+
+    .despesa {
+      color: #dc2626;
+      font-weight: bold;
+    }
+
+    .btnExcluir {
+      background: #dc2626;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 800px) {
+      .resumo, .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .topo {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .btn-sair {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <section id="telaLogin" class="login-container">
+      <img src="logoinicio.png" alt="Logo MeuSaldo" class="logo">
+
+      <h1>MeuSaldo</h1>
+      <p>Acesse sua conta</p>
+
+      <input type="email" id="loginEmail" placeholder="E-mail">
+      <input type="password" id="loginSenha" placeholder="Senha">
+
+      <button type="button" id="btnEntrar">Entrar</button>
+      <button type="button" id="abrirCadastro" class="btn-secundario">Criar conta</button>
+
+      <p id="mensagemLogin" class="erro"></p>
+    </section>
+
+    <section id="telaCadastro" class="login-container oculto">
+      <img src="logo.png" alt="Logo MeuSaldo" class="logo">
+
+      <h1>Criar conta</h1>
+      <p>Preencha seus dados</p>
+
+      <input type="text" id="cadastroNome" placeholder="Nome completo">
+      <input type="email" id="cadastroEmail" placeholder="E-mail">
+      <input type="password" id="cadastroSenha" placeholder="Senha">
+      <input type="password" id="cadastroConfirmarSenha" placeholder="Confirmar senha">
+
+      <button type="button" id="btnCriarConta">Cadastrar</button>
+      <button type="button" id="voltarLogin" class="btn-secundario">Voltar para login</button>
+
+      <p id="mensagemCadastro" class="erro"></p>
+    </section>
+
+    <section id="areaApp" class="oculto">
+
+      <div class="topo">
+        <div class="topo-logo">
+          <img src="logo.png" alt="Logo MeuSaldo">
+          <div>
+            <h1>MeuSaldo</h1>
+            <p id="usuarioLogado"></p>
+          </div>
+        </div>
+
+        <button type="button" id="btnSair" class="btn-sair">Sair</button>
+      </div>
+
+      <section class="resumo">
+        <div class="card">
+          <h2>Receitas</h2>
+          <p id="totalReceitas">R$ 0,00</p>
+        </div>
+
+        <div class="card">
+          <h2>Despesas</h2>
+          <p id="totalDespesas">R$ 0,00</p>
+        </div>
+
+        <div class="card">
+          <h2>Saldo</h2>
+          <p id="saldoTotal">R$ 0,00</p>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <h2>Novo lançamento</h2>
+
+          <form id="formLancamento">
+            <input type="text" id="descricao" placeholder="Descrição" required>
+            <input type="number" id="valor" placeholder="Valor" step="0.01" required>
+
+            <select id="tipo" required>
+              <option value="">Selecione o tipo</option>
+              <option value="receita">Receita</option>
+              <option value="despesa">Despesa</option>
+            </select>
+
+            <select id="categoria" required>
+              <option value="">Selecione a categoria</option>
+              <option value="Salário">Salário</option>
+              <option value="Alimentação">Alimentação</option>
+              <option value="Transporte">Transporte</option>
+              <option value="Moradia">Moradia</option>
+              <option value="Saúde">Saúde</option>
+              <option value="Educação">Educação</option>
+              <option value="Lazer">Lazer</option>
+              <option value="Outros">Outros</option>
+            </select>
+
+            <input type="date" id="data" required>
+
+            <button type="submit">Adicionar lançamento</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Histórico financeiro</h2>
+          <div id="listaLancamentos"></div>
+        </div>
+      </section>
+
+    </section>
+
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";
+
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged,
+      updateProfile
+    } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js";
+
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      setDoc,
+      getDoc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAwUoflm830xTJ1F9ZKnhyVMO6lMSUgUrk",
+      authDomain: "meusaldo-31eee.firebaseapp.com",
+      projectId: "meusaldo-31eee",
+      storageBucket: "meusaldo-31eee.firebasestorage.app",
+      messagingSenderId: "608581167596",
+      appId: "1:608581167596:web:10d0b93f9647d1e06f38c9",
+      measurementId: "G-DR0Y9ZCB8G"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const telaLogin = document.getElementById("telaLogin");
+    const telaCadastro = document.getElementById("telaCadastro");
+    const areaApp = document.getElementById("areaApp");
+
+    const abrirCadastro = document.getElementById("abrirCadastro");
+    const voltarLogin = document.getElementById("voltarLogin");
+
+    const loginEmail = document.getElementById("loginEmail");
+    const loginSenha = document.getElementById("loginSenha");
+    const btnEntrar = document.getElementById("btnEntrar");
+    const mensagemLogin = document.getElementById("mensagemLogin");
+
+    const cadastroNome = document.getElementById("cadastroNome");
+    const cadastroEmail = document.getElementById("cadastroEmail");
+    const cadastroSenha = document.getElementById("cadastroSenha");
+    const cadastroConfirmarSenha = document.getElementById("cadastroConfirmarSenha");
+    const btnCriarConta = document.getElementById("btnCriarConta");
+    const mensagemCadastro = document.getElementById("mensagemCadastro");
+
+    const btnSair = document.getElementById("btnSair");
+    const usuarioLogado = document.getElementById("usuarioLogado");
+
+    const formLancamento = document.getElementById("formLancamento");
+    const descricaoInput = document.getElementById("descricao");
+    const valorInput = document.getElementById("valor");
+    const tipoInput = document.getElementById("tipo");
+    const categoriaInput = document.getElementById("categoria");
+    const dataInput = document.getElementById("data");
+
+    const listaLancamentos = document.getElementById("listaLancamentos");
+    const totalReceitas = document.getElementById("totalReceitas");
+    const totalDespesas = document.getElementById("totalDespesas");
+    const saldoTotal = document.getElementById("saldoTotal");
+
+    let usuarioAtual = null;
+    let pararEscuta = null;
+
+    dataInput.value = new Date().toISOString().split("T")[0];
+
+    abrirCadastro.addEventListener("click", () => {
+      telaLogin.classList.add("oculto");
+      telaCadastro.classList.remove("oculto");
+      mensagemLogin.textContent = "";
+    });
+
+    voltarLogin.addEventListener("click", () => {
+      telaCadastro.classList.add("oculto");
+      telaLogin.classList.remove("oculto");
+      mensagemCadastro.textContent = "";
+    });
+
+    function mostrarMensagem(elemento, texto, tipo = "erro") {
+      elemento.textContent = texto;
+      elemento.className = tipo;
+    }
+
+    function formatarMoeda(valor) {
+      return valor.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+    }
+
+    function traduzirErro(erro) {
+      if (erro.code === "auth/email-already-in-use") return "Este e-mail já está cadastrado.";
+      if (erro.code === "auth/invalid-email") return "Digite um e-mail válido.";
+      if (erro.code === "auth/weak-password") return "A senha precisa ter pelo menos 6 caracteres.";
+      if (erro.code === "auth/invalid-credential") return "E-mail ou senha incorretos.";
+      if (erro.code === "auth/missing-password") return "Digite uma senha.";
+      return "Erro: " + erro.message;
+    }
+
+    btnCriarConta.addEventListener("click", async () => {
+      const nome = cadastroNome.value.trim();
+      const email = cadastroEmail.value.trim();
+      const senha = cadastroSenha.value.trim();
+      const confirmarSenha = cadastroConfirmarSenha.value.trim();
+
+      if (!nome || !email || !senha || !confirmarSenha) {
+        mostrarMensagem(mensagemCadastro, "Preencha todos os campos.");
+        return;
+      }
+
+      if (senha !== confirmarSenha) {
+        mostrarMensagem(mensagemCadastro, "As senhas não conferem.");
+        return;
+      }
+
+      if (senha.length < 6) {
+        mostrarMensagem(mensagemCadastro, "A senha precisa ter pelo menos 6 caracteres.");
+        return;
+      }
+
+      try {
+        mostrarMensagem(mensagemCadastro, "Criando conta...", "sucesso");
+
+        const credencial = await createUserWithEmailAndPassword(auth, email, senha);
+
+        await updateProfile(credencial.user, {
+          displayName: nome
+        });
+
+        await setDoc(doc(db, "usuarios", credencial.user.uid), {
+          nome: nome,
+          email: email,
+          criadoEm: serverTimestamp()
+        });
+
+        mostrarMensagem(mensagemCadastro, "Conta criada com sucesso!", "sucesso");
+      } catch (erro) {
+        mostrarMensagem(mensagemCadastro, traduzirErro(erro));
+      }
+    });
+
+    btnEntrar.addEventListener("click", async () => {
+      const email = loginEmail.value.trim();
+      const senha = loginSenha.value.trim();
+
+      if (!email || !senha) {
+        mostrarMensagem(mensagemLogin, "Preencha e-mail e senha.");
+        return;
+      }
+
+      try {
+        mostrarMensagem(mensagemLogin, "Entrando...", "sucesso");
+        await signInWithEmailAndPassword(auth, email, senha);
+      } catch (erro) {
+        mostrarMensagem(mensagemLogin, traduzirErro(erro));
+      }
+    });
+
+    btnSair.addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        usuarioAtual = user;
+
+        telaLogin.classList.add("oculto");
+        telaCadastro.classList.add("oculto");
+        areaApp.classList.remove("oculto");
+
+        let nome = "";
+
+        try {
+          const perfil = await getDoc(doc(db, "usuarios", user.uid));
+
+          if (perfil.exists()) {
+            nome = perfil.data().nome;
+          }
+        } catch (erro) {
+          nome = user.displayName || "";
+        }
+
+        usuarioLogado.textContent = "Olá, " + (nome || user.displayName || user.email);
+
+        carregarLancamentos();
+      } else {
+        usuarioAtual = null;
+
+        telaLogin.classList.remove("oculto");
+        telaCadastro.classList.add("oculto");
+        areaApp.classList.add("oculto");
+
+        usuarioLogado.textContent = "";
+        listaLancamentos.innerHTML = "";
+        totalReceitas.textContent = "R$ 0,00";
+        totalDespesas.textContent = "R$ 0,00";
+        saldoTotal.textContent = "R$ 0,00";
+
+        if (pararEscuta) {
+          pararEscuta();
+          pararEscuta = null;
+        }
+      }
+    });
+
+    formLancamento.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (!usuarioAtual) {
+        alert("Faça login primeiro.");
+        return;
+      }
+
+      const descricao = descricaoInput.value.trim();
+      const valor = Number(valorInput.value);
+      const tipo = tipoInput.value;
+      const categoria = categoriaInput.value;
+      const data = dataInput.value;
+
+      if (!descricao || !valor || !tipo || !categoria || !data) {
+        alert("Preencha todos os campos.");
+        return;
+      }
+
+      try {
+        await addDoc(collection(db, "usuarios", usuarioAtual.uid, "lancamentos"), {
+          descricao,
+          valor,
+          tipo,
+          categoria,
+          data,
+          criadoEm: serverTimestamp()
+        });
+
+        formLancamento.reset();
+        dataInput.value = new Date().toISOString().split("T")[0];
+      } catch (erro) {
+        alert("Erro ao salvar: " + erro.message);
+      }
+    });
+
+    function carregarLancamentos() {
+      if (!usuarioAtual) return;
+
+      if (pararEscuta) {
+        pararEscuta();
+      }
+
+      const ref = collection(db, "usuarios", usuarioAtual.uid, "lancamentos");
+      const consulta = query(ref, orderBy("data", "desc"));
+
+      pararEscuta = onSnapshot(consulta, (snapshot) => {
+        const lancamentos = [];
+
+        snapshot.forEach((documento) => {
+          lancamentos.push({
+            id: documento.id,
+            ...documento.data()
+          });
+        });
+
+        renderizarLancamentos(lancamentos);
+        calcularResumo(lancamentos);
+      }, (erro) => {
+        listaLancamentos.innerHTML = "<p>Erro ao carregar dados: " + erro.message + "</p>";
+      });
+    }
+
+    function renderizarLancamentos(lancamentos) {
+      listaLancamentos.innerHTML = "";
+
+      if (lancamentos.length === 0) {
+        listaLancamentos.innerHTML = "<p>Nenhum lançamento cadastrado.</p>";
+        return;
+      }
+
+      lancamentos.forEach((item) => {
+        const div = document.createElement("div");
+        div.className = "item";
+
+        const sinal = item.tipo === "receita" ? "+" : "-";
+
+        div.innerHTML = `
+          <strong>${item.descricao}</strong>
+          <p>Categoria: ${item.categoria}</p>
+          <p>Data: ${item.data}</p>
+          <p class="${item.tipo}">${sinal} ${formatarMoeda(item.valor)}</p>
+          <button type="button" class="btnExcluir" data-id="${item.id}">Excluir</button>
+        `;
+
+        listaLancamentos.appendChild(div);
+      });
+
+      document.querySelectorAll(".btnExcluir").forEach((botao) => {
+        botao.addEventListener("click", async () => {
+          const id = botao.getAttribute("data-id");
+
+          const confirmar = confirm("Deseja excluir este lançamento?");
+          if (!confirmar) return;
+
+          await deleteDoc(doc(db, "usuarios", usuarioAtual.uid, "lancamentos", id));
+        });
+      });
+    }
+
+    function calcularResumo(lancamentos) {
+      let receitas = 0;
+      let despesas = 0;
+
+      lancamentos.forEach((item) => {
+        if (item.tipo === "receita") {
+          receitas += Number(item.valor);
+        } else {
+          despesas += Number(item.valor);
+        }
+      });
+
+      totalReceitas.textContent = formatarMoeda(receitas);
+      totalDespesas.textContent = formatarMoeda(despesas);
+      saldoTotal.textContent = formatarMoeda(receitas - despesas);
+    }
+  </script>
+
+</body>
+</html>
